@@ -37,9 +37,17 @@ print("Stress: " .. target.getLine(1))
 
 | | |
 |-|-|
-| Peripheral | v1.2 |
+| Peripheral | v1.4 |
 | Attach name | `"create_target"` |
 | Attach side | all |
+
+### Events
+
+The Target Block can fire the following event:
+
+| Name | Description |
+|------|-------------|
+| `"target_update"` | Fired whenever the linked Display Source writes new data to the terminal. |
 
 ---
 
@@ -92,3 +100,26 @@ Returns the current display size.
 
  1. `number` The **width** of the **Target Block**.
  2. `number` The **height** of the **Target Block**.
+
+---
+
+### `getBlockCount()`
+Returns the number of Create display blocks this terminal spans.
+Each Create display block is **4 characters wide** and **2 characters tall**.
+
+Use this to determine proper character positions when drawing content that should respect inter-block spacing (e.g. progress bars):
+
+```lua
+local target = peripheral.find("create_target")
+local bw, bh = target.getBlockCount()
+
+-- Each block occupies 4 columns; leave boundary columns as spaces
+local filledBlocks = 2  -- out of bw total blocks
+target.setCursorPos(1, 1)
+target.write(string.rep(string.char(167), filledBlocks * 4))
+```
+
+**Returns**
+
+ 1. `number` The number of display blocks **wide**.
+ 2. `number` The number of display blocks **high**.

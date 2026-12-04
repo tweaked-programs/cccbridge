@@ -25,13 +25,16 @@ public class TargetBlockDisplayTarget extends DisplayBoardTarget {
         for (List<MutableComponent> line : text) {
             StringBuilder parts = new StringBuilder();
             for (MutableComponent sLine : line)
-                parts.append(sLine.getString()).append(" ");
+                parts.append(sLine.getString());
 
-            source.add(CharsetManipulator.toCCTxt(parts.toString()));
+            source.add(CharsetManipulator.toCCTxt(parts.toString().stripTrailing()));
         }
 
         synchronized (term) {
-            term.clear();
+            for (int i = 0; i < source.size(); i++) {
+                term.setCursorPos(0, offset + i);
+                term.clearLine();
+            }
 
             int y = offset;
             for (String line : source) {
@@ -41,6 +44,8 @@ public class TargetBlockDisplayTarget extends DisplayBoardTarget {
                 term.write(line);
             }
         }
+
+        target.getPeripheral(null).sendEvent("target_update");
     }
 
     @Override

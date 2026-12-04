@@ -31,6 +31,19 @@ print(printed)
 
 Different to the window API, however, it will only return one line, being the actual text, rather than three lines.
 
+Use `getBlockCount()` when you need to draw content respecting the inter-block pixel gap, such as progress bars:
+
+```lua
+local source = peripheral.find("create_source")
+local bw, bh = source.getBlockCount()
+
+-- Draw a progress bar across all blocks with native spacing
+local filled = 2  -- out of bw total blocks
+source.setCursorPos(1, 1)
+source.write(string.rep(string.char(167), filled * 4))
+source.write(string.rep(string.char(127), (bw - filled) * 4))
+```
+
 !!! info
     The update rate for whenever the text is being synced is 1 second. This can, however, be forced to update faster by using an redstone clock on the Display Link.
 
@@ -40,7 +53,7 @@ Different to the window API, however, it will only return one line, being the ac
 
 | | |
 |-|-|
-| Peripheral | v1.1 |
+| Peripheral | v1.2 |
 | Attach name | `"create_source"` |
 | Attach side | all |
 

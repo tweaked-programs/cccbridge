@@ -12,13 +12,13 @@ import org.jetbrains.annotations.Nullable;
 /**
  * This peripheral is used by the Target Block. It is used to get data from Create Display Sources. The data has to be synced by the BlockEntity.
  *
- * @version 1.2
+ * @version 1.4
  */
 public class TargetBlockPeripheral implements TweakedPeripheral<TargetBlockEntity> {
     private final TargetBlockEntity be;
 
     public static double getVersion() {
-        return 1.2D;
+        return 1.4D;
     }
 
     public final Terminal term = new Terminal(32, 8, true);
@@ -80,6 +80,17 @@ public class TargetBlockPeripheral implements TweakedPeripheral<TargetBlockEntit
     @LuaFunction
     public final Object[] getSize() {
         return new Object[]{term.getWidth(), term.getHeight()};
+    }
+
+    /**
+     * Returns the number of Create display blocks this terminal spans.
+     * Each display block is 4 characters wide and 2 characters tall.
+     *
+     * @return Object[] {blocksWide, blocksHigh}
+     */
+    @LuaFunction
+    public final Object[] getBlockCount() {
+        return new Object[]{term.getWidth() / 4, term.getHeight() / 2};
     }
 
     @Override

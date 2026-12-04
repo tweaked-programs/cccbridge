@@ -17,13 +17,13 @@ import java.util.List;
  * This peripheral is used by the Source Block. It is used to give some kind of Create Display Targets data.
  * The peripheral acts similar to a normal Terminal, with some implementations from the Window API and other limitations like no control over the colors.
  *
- * @version 1.1
+ * @version 1.2
  */
 public class SourceBlockPeripheral extends TermMethods implements TweakedPeripheral<SourceBlockEntity> {
     private final SourceBlockEntity be;
 
     public static double getVersion() {
-        return 1.1D;
+        return 1.2D;
     }
 
     private final Terminal term = new Terminal(4, 2, false);
@@ -81,6 +81,17 @@ public class SourceBlockPeripheral extends TermMethods implements TweakedPeriphe
 
         TextBuffer line = term.getLine(y - 1);
         return line.toString();
+    }
+
+    /**
+     * Returns the number of Create display blocks this terminal spans.
+     * Each display block is 4 characters wide and 2 characters tall.
+     *
+     * @return Object[] {blocksWide, blocksHigh}
+     */
+    @LuaFunction
+    public final Object[] getBlockCount() {
+        return new Object[]{term.getWidth() / 4, term.getHeight() / 2};
     }
 
     @Override
